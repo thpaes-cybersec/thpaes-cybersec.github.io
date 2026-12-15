@@ -20,9 +20,13 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="top">
     <div class="wrap">
@@ -32,6 +36,7 @@
         <a href="#projetos">projetos</a>
         <a href="#trajetoria">trajetória</a>
         <a href="#competencias">competências</a>
+        <a href="#terminal">terminal</a>
         <a href="#contato">contato</a>
       </nav>
     </div>
@@ -39,12 +44,18 @@
 
   <main id="conteudo">
     <div class="hero" id="inicio">
-      <div class="glitch" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="glitch" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hud" aria-hidden="true">
+        <span class="hud-tl">SYS // ONLINE</span>
+        <span class="hud-tr" id="clock">00:00:00</span>
+        <span class="hud-bl">LAT -23.50 LON -47.45</span>
+        <span class="hud-br">TLS OK</span>
+      </div>
       <div class="wrap">
         <div>
-          <p class="prompt"><span class="red">thpaes@acid</span><span class="muted">:~$</span> whoami<span class="cursor" aria-hidden="true"> _</span></p>
-          <h1>Thiago Paes</h1>
-          <p class="tagline">Segurança ofensiva: pentest e red team</p>
+          <p class="prompt"><span class="red">thpaes@acid</span><span class="muted">:~$</span> <span id="typed" data-text="whoami">whoami</span><span class="cursor" aria-hidden="true">_</span></p>
+          <h1 class="decode" data-text="Thiago Paes">Thiago Paes</h1>
+          <p class="tagline">Segurança ofensiva: <span class="rotator" data-words="pentest|red team|análise de vulnerabilidades|segurança web">pentest</span></p>
           <p class="sub">Ciência da Computação (UVA) | DESEC Security | Fundador da <span class="red">ACID</span></p>
           <p class="status">Em busca de estágio em TI e segurança | início imediato</p>
           <div class="actions">
@@ -56,24 +67,42 @@
             <a class="btn" href="https://www.linkedin.com/in/thiago-paes-cybersec/">LinkedIn</a>
           </div>
         </div>
-        <img class="hero-logo" src="assets/img/acid-logo.png" width="260" height="260" alt="Logo da ACID: corvo branco com olho vermelho e um cadeado vermelho aberto">
+        <div class="logo-wrap">
+          <img class="hero-logo" src="assets/img/acid-logo.png" width="260" height="260" alt="Logo da ACID: corvo branco com olho vermelho e um cadeado vermelho aberto">
+          <img class="hero-logo ghost r" src="assets/img/acid-logo.png" width="260" height="260" alt="" aria-hidden="true">
+          <img class="hero-logo ghost w" src="assets/img/acid-logo.png" width="260" height="260" alt="" aria-hidden="true">
+          <span class="scan" aria-hidden="true"></span>
+        </div>
       </div>
+      <a class="scroll-hint" href="#sobre" aria-label="Ir para a seção sobre"><span>scroll</span></a>
     </div>
 
     <section id="sobre">
-      <div class="wrap">
-        <p class="label">// sobre</p>
-        <h2>Aprendendo, construindo e quebrando coisas para entender como funcionam</h2>
-        <p class="lead">Sou estudante de Ciência da Computação e busco estágio ou primeira oportunidade em TI, com foco em segurança ofensiva. Pratico pentest em laboratórios, na formação da <strong>DESEC Security</strong> e no <strong>Hack The Box</strong>. Mantenho projetos públicos no GitHub com testes e integração contínua, e fundei a <strong>ACID</strong>, iniciativa open source brasileira de cibersegurança.</p>
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="label scramble">// sobre</p>
+          <h2>Aprendendo, construindo e quebrando coisas para entender como funcionam</h2>
+          <p class="lead">Sou estudante de Ciência da Computação e busco estágio ou primeira oportunidade em TI, com foco em segurança ofensiva. Pratico pentest em laboratórios, na formação da <strong>DESEC Security</strong> e no <strong>Hack The Box</strong>. Mantenho projetos públicos no GitHub com testes e integração contínua, e fundei a <strong>ACID</strong>, iniciativa open source brasileira de cibersegurança.</p>
+        </div>
+        <div class="window reveal" aria-label="Resumo do perfil">
+          <div class="window-bar"><i></i><i></i><i></i><span>perfil.log</span></div>
+          <pre class="log" id="log"><span class="muted">$ cat perfil.log</span>
+<span class="ok">[ ok ]</span> foco: segurança ofensiva (pentest e red team)
+<span class="ok">[ ok ]</span> formação: Ciência da Computação (UVA)
+<span class="ok">[ ok ]</span> curso: DESEC Security, rumo à DCPT
+<span class="ok">[ ok ]</span> prática: laboratórios do Hack The Box
+<span class="ok">[ ok ]</span> projetos: ACID-Org no GitHub
+<span class="warn">[ !! ]</span> status: disponível para estágio</pre>
+        </div>
       </div>
     </section>
 
     <section id="projetos">
       <div class="wrap">
-        <p class="label">// projetos</p>
+        <p class="label scramble">// projetos</p>
         <h2>Projetos</h2>
         <div class="grid">
-          <article class="card">
+          <article class="card reveal">
             <p class="meta">ACID-Org / security-tools</p>
             <h3>Port Scanner TCP</h3>
             <ul>
@@ -83,7 +112,7 @@
             <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">AddressSanitizer</span><span class="tag">unittest</span><span class="tag">GitHub Actions</span></div>
             <a class="more" href="https://github.com/ACID-Org/security-tools">Ver repositório</a>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <p class="meta">Fundador e líder técnico</p>
             <h3>ACID</h3>
             <p>Assembleia de Cibersegurança e Inteligência Digital: iniciativa open source brasileira de estudo, pesquisa e desenvolvimento em cibersegurança, com foco em aprendizado colaborativo e conteúdo em português.</p>
@@ -91,7 +120,7 @@
             <div class="tags"><span class="tag">Open source</span><span class="tag">GitHub</span><span class="tag">Documentação</span></div>
             <a class="more" href="https://github.com/ACID-Org">Ver organização</a>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <p class="meta">ACID-Org / writeups</p>
             <h3>Writeups <span class="badge">em desenvolvimento</span></h3>
             <p>Resolução comentada do OWASP Juice Shop e writeups de máquinas aposentadas do Hack The Box, em português, com um modelo padronizado para cada desafio.</p>
@@ -104,22 +133,22 @@
 
     <section id="trajetoria">
       <div class="wrap">
-        <p class="label">// trajetória</p>
+        <p class="label scramble">// trajetória</p>
         <h2>Formação, cursos e experiência</h2>
         <div class="timeline">
-          <div class="tl">
+          <div class="tl reveal">
             <p class="when">2026 a 2030 (previsão)</p>
             <div><h3>Bacharelado em Ciência da Computação</h3><p>Universidade Veiga de Almeida (UVA). 2º período, presencial.</p></div>
           </div>
-          <div class="tl">
+          <div class="tl reveal">
             <p class="when">em andamento</p>
             <div><h3>DESEC Security (400h)</h3><p>Formação em pentest e segurança ofensiva, rumo à certificação DCPT.</p></div>
           </div>
-          <div class="tl">
+          <div class="tl reveal">
             <p class="when">prática contínua</p>
             <div><h3>Hack The Box</h3><p>Prática em máquinas e laboratórios.</p></div>
           </div>
-          <div class="tl">
+          <div class="tl reveal">
             <p class="when">2026 (encerrado)</p>
             <div><h3>Auxiliar Administrativo | Geral Soluções</h3>
               <ul>
@@ -128,7 +157,7 @@
               </ul>
             </div>
           </div>
-          <div class="tl">
+          <div class="tl reveal">
             <p class="when">em andamento</p>
             <div><h3>Inglês intermediário (B1)</h3><p>Leitura de documentação técnica. Curso no BRASAS.</p></div>
           </div>
@@ -138,18 +167,18 @@
 
     <section id="competencias">
       <div class="wrap">
-        <p class="label">// competências</p>
+        <p class="label scramble">// competências</p>
         <h2>Ferramentas e conhecimentos</h2>
         <div class="skills">
-          <div>
+          <div class="reveal">
             <h3>Segurança</h3>
             <ul><li>OWASP Top 10</li><li>Burp Suite</li><li>Nmap</li><li>Wireshark</li><li>Fundamentos de pentest</li><li>Análise de vulnerabilidades</li></ul>
           </div>
-          <div>
+          <div class="reveal">
             <h3>Sistemas e redes</h3>
             <ul><li>Linux (Fedora)</li><li>Windows</li><li>Docker</li><li>OSI e TCP/IP</li><li>Análise de logs</li></ul>
           </div>
-          <div>
+          <div class="reveal">
             <h3>Programação e ferramentas</h3>
             <ul><li>Python</li><li>Bash</li><li>C (básico)</li><li>Git e GitHub</li><li>GitHub Actions</li><li>Excel</li></ul>
           </div>
@@ -157,18 +186,60 @@
       </div>
     </section>
 
+    <section id="terminal">
+      <div class="wrap">
+        <p class="label scramble">// terminal</p>
+        <h2>Explore pelo terminal</h2>
+        <p class="lead">Digite <code>help</code> para ver os comandos.</p>
+        <div class="window term reveal">
+          <div class="window-bar"><i></i><i></i><i></i><span>thpaes@acid: ~</span></div>
+          <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+          <form class="term-in" id="term-form" autocomplete="off">
+            <label for="term-cmd"><span class="red">thpaes@acid</span><span class="muted">:~$</span></label>
+            <input id="term-cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando do terminal">
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="contact">
       <div class="wrap">
-        <p class="label">// contato</p>
+        <p class="label scramble">// contato</p>
         <h2>Vamos conversar</h2>
         <p class="lead">Estou disponível para estágio em TI e segurança, com início imediato.</p>
-        <ul class="contact-list">
-          <li><span class="k">e-mail</span><a href="mailto:thpaes.cybersec@gmail.com">thpaes.cybersec@gmail.com</a></li>
-          <li><span class="k">linkedin</span><a href="https://www.linkedin.com/in/thiago-paes-cybersec/">linkedin.com/in/thiago-paes-cybersec</a></li>
-          <li><span class="k">github</span><a href="https://github.com/thpaes-cybersec">github.com/thpaes-cybersec</a></li>
-          <li><span class="k">acid</span><a href="https://github.com/ACID-Org">github.com/ACID-Org</a></li>
-          <li><span class="k">local</span><span>Sorocaba, SP</span></li>
-        </ul>
+        <div class="tiles">
+          <div class="tile reveal">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.4l7 4.6 7-4.6V7H5zm14 2.8-7 4.6-7-4.6V17h14V9.8z"/></svg>
+            <span class="k">e-mail</span>
+            <a class="v stretch" href="mailto:thpaes.cybersec@gmail.com">thpaes.cybersec@gmail.com</a>
+            <button class="copy" type="button" data-copy="thpaes.cybersec@gmail.com">copiar</button>
+          </div>
+          <div class="tile reveal">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.3 7v8h2.6v-8H6.3zm1.3-4.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM10.7 10v8h2.6v-4.2c0-1.2.6-1.8 1.5-1.8s1.3.6 1.3 1.8V18h2.6v-4.8c0-2.3-1.2-3.4-3-3.4-1.1 0-1.9.5-2.4 1.2V10h-2.6z"/></svg>
+            <span class="k">linkedin</span>
+            <a class="v stretch" href="https://www.linkedin.com/in/thiago-paes-cybersec/">in/thiago-paes-cybersec</a>
+          </div>
+          <div class="tile reveal">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span class="k">github</span>
+            <a class="v stretch" href="https://github.com/thpaes-cybersec">thpaes-cybersec</a>
+          </div>
+          <div class="tile reveal">
+            <img class="ico img" src="assets/img/favicon.png" width="28" height="28" alt="">
+            <span class="k">acid</span>
+            <a class="v stretch" href="https://github.com/ACID-Org">github.com/ACID-Org</a>
+          </div>
+          <div class="tile reveal">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM11 10v5.2l-2-2-1.4 1.4 4.4 4.4 4.4-4.4-1.4-1.4-2 2V10h-2z"/></svg>
+            <span class="k">currículo</span>
+            <a class="v stretch" href="assets/Curriculo_Thiago_Paes.pdf" download>baixar PDF</a>
+          </div>
+          <div class="tile reveal static">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+            <span class="k">local</span>
+            <span class="v">Sorocaba, SP</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -176,7 +247,7 @@
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Thiago Paes</span>
-      <span>HTML e CSS, sem rastreadores | visual <span class="red">ACID</span></span>
+      <span>HTML, CSS e JavaScript, sem rastreadores | visual <span class="red">ACID</span></span>
     </div>
   </footer>
 </body>

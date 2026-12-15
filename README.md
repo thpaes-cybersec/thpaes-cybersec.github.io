@@ -2,7 +2,9 @@
 
 Portfólio pessoal de Thiago Paes, publicado com GitHub Pages em **https://thpaes-cybersec.github.io**.
 
-Site estático em HTML e CSS, sem JavaScript, sem rastreadores e sem dependências externas, no visual da [ACID](https://github.com/ACID-Org).
+Site estático em HTML, CSS e JavaScript puro, sem rastreadores e sem dependências externas, no visual da [ACID](https://github.com/ACID-Org).
+
+Efeitos: chuva de binários no fundo, textos que se decodificam, glitch no logo, revelação ao rolar e um terminal interativo (digite `help`). Quem usa a opção de reduzir animações no sistema recebe a página sem os efeitos.
 
 ## Estrutura
 
@@ -11,6 +13,7 @@ Site estático em HTML e CSS, sem JavaScript, sem rastreadores e sem dependênci
 | `index.html` | Página principal |
 | `404.html` | Página de erro |
 | `assets/css/style.css` | Estilos (cores e fontes da ACID) |
+| `assets/js/main.js` | Efeitos e terminal interativo |
 | `assets/fonts/` | Space Grotesk e JetBrains Mono, com as licenças SIL OFL 1.1 |
 | `assets/img/` | Logo, ícones e imagem de compartilhamento (`og.png`) |
 | `assets/Curriculo_Thiago_Paes.pdf` | Currículo para download |
