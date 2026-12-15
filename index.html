@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiago Paes | Segurança ofensiva</title>
+  <meta name="description" content="Estudante de Ciência da Computação (UVA) com foco em segurança ofensiva: pentest e red team. Fundador da ACID. Em busca de estágio em TI e segurança.">
+  <meta name="author" content="Thiago Paes">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://thpaes-cybersec.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Thiago Paes | Segurança ofensiva">
+  <meta property="og:description" content="Pentest e red team. Estudante de Ciência da Computação (UVA), aluno da DESEC Security e fundador da ACID.">
+  <meta property="og:url" content="https://thpaes-cybersec.github.io/">
+  <meta property="og:image" content="https://thpaes-cybersec.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio"><span class="red">thpaes@acid</span><span class="muted">:~$</span></a>
+      <nav aria-label="Seções">
+        <a href="#sobre">sobre</a>
+        <a href="#projetos">projetos</a>
+        <a href="#trajetoria">trajetória</a>
+        <a href="#competencias">competências</a>
+        <a href="#contato">contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero" id="inicio">
+      <div class="glitch" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="wrap">
+        <div>
+          <p class="prompt"><span class="red">thpaes@acid</span><span class="muted">:~$</span> whoami<span class="cursor" aria-hidden="true"> _</span></p>
+          <h1>Thiago Paes</h1>
+          <p class="tagline">Segurança ofensiva: pentest e red team</p>
+          <p class="sub">Ciência da Computação (UVA) | DESEC Security | Fundador da <span class="red">ACID</span></p>
+          <p class="status">Em busca de estágio em TI e segurança | início imediato</p>
+          <div class="actions">
+            <a class="btn primary" href="assets/Curriculo_Thiago_Paes.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>
+              Baixar currículo (PDF)
+            </a>
+            <a class="btn" href="https://github.com/thpaes-cybersec">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/thiago-paes-cybersec/">LinkedIn</a>
+          </div>
+        </div>
+        <img class="hero-logo" src="assets/img/acid-logo.png" width="260" height="260" alt="Logo da ACID: corvo branco com olho vermelho e um cadeado vermelho aberto">
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="wrap">
+        <p class="label">// sobre</p>
+        <h2>Aprendendo, construindo e quebrando coisas para entender como funcionam</h2>
+        <p class="lead">Sou estudante de Ciência da Computação e busco estágio ou primeira oportunidade em TI, com foco em segurança ofensiva. Pratico pentest em laboratórios, na formação da <strong>DESEC Security</strong> e no <strong>Hack The Box</strong>. Mantenho projetos públicos no GitHub com testes e integração contínua, e fundei a <strong>ACID</strong>, iniciativa open source brasileira de cibersegurança.</p>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <p class="label">// projetos</p>
+        <h2>Projetos</h2>
+        <div class="grid">
+          <article class="card">
+            <p class="meta">ACID-Org / security-tools</p>
+            <h3>Port Scanner TCP</h3>
+            <ul>
+              <li><strong>Versão em C:</strong> analisei a segurança do meu próprio código, identifiquei injeção de comando e estouro de buffer e corrigi com validação de entrada e limites de memória, verificados por testes automatizados com AddressSanitizer.</li>
+              <li><strong>Versão em Python:</strong> scanner com a biblioteca socket, validação de host e portas, varredura concorrente e relatório, com testes automatizados (unittest) e integração contínua no GitHub Actions.</li>
+            </ul>
+            <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">AddressSanitizer</span><span class="tag">unittest</span><span class="tag">GitHub Actions</span></div>
+            <a class="more" href="https://github.com/ACID-Org/security-tools">Ver repositório</a>
+          </article>
+          <article class="card">
+            <p class="meta">Fundador e líder técnico</p>
+            <h3>ACID</h3>
+            <p>Assembleia de Cibersegurança e Inteligência Digital: iniciativa open source brasileira de estudo, pesquisa e desenvolvimento em cibersegurança, com foco em aprendizado colaborativo e conteúdo em português.</p>
+            <p class="muted">Mantenho os repositórios, o manifesto e o guia de contribuição, com fluxo de pull request e integração contínua nos projetos.</p>
+            <div class="tags"><span class="tag">Open source</span><span class="tag">GitHub</span><span class="tag">Documentação</span></div>
+            <a class="more" href="https://github.com/ACID-Org">Ver organização</a>
+          </article>
+          <article class="card">
+            <p class="meta">ACID-Org / writeups</p>
+            <h3>Writeups <span class="badge">em desenvolvimento</span></h3>
+            <p>Resolução comentada do OWASP Juice Shop e writeups de máquinas aposentadas do Hack The Box, em português, com um modelo padronizado para cada desafio.</p>
+            <div class="tags"><span class="tag">OWASP Juice Shop</span><span class="tag">Hack The Box</span><span class="tag">Web</span></div>
+            <a class="more" href="https://github.com/ACID-Org/writeups">Ver repositório</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trajetoria">
+      <div class="wrap">
+        <p class="label">// trajetória</p>
+        <h2>Formação, cursos e experiência</h2>
+        <div class="timeline">
+          <div class="tl">
+            <p class="when">2026 a 2030 (previsão)</p>
+            <div><h3>Bacharelado em Ciência da Computação</h3><p>Universidade Veiga de Almeida (UVA). 2º período, presencial.</p></div>
+          </div>
+          <div class="tl">
+            <p class="when">em andamento</p>
+            <div><h3>DESEC Security (400h)</h3><p>Formação em pentest e segurança ofensiva, rumo à certificação DCPT.</p></div>
+          </div>
+          <div class="tl">
+            <p class="when">prática contínua</p>
+            <div><h3>Hack The Box</h3><p>Prática em máquinas e laboratórios.</p></div>
+          </div>
+          <div class="tl">
+            <p class="when">2026 (encerrado)</p>
+            <div><h3>Auxiliar Administrativo | Geral Soluções</h3>
+              <ul>
+                <li>Automatizei processos de extração de dados de planilhas no Microsoft Excel.</li>
+                <li>Apoiei o tratamento e a organização de dados e as rotinas administrativas, em paralelo à graduação.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl">
+            <p class="when">em andamento</p>
+            <div><h3>Inglês intermediário (B1)</h3><p>Leitura de documentação técnica. Curso no BRASAS.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competencias">
+      <div class="wrap">
+        <p class="label">// competências</p>
+        <h2>Ferramentas e conhecimentos</h2>
+        <div class="skills">
+          <div>
+            <h3>Segurança</h3>
+            <ul><li>OWASP Top 10</li><li>Burp Suite</li><li>Nmap</li><li>Wireshark</li><li>Fundamentos de pentest</li><li>Análise de vulnerabilidades</li></ul>
+          </div>
+          <div>
+            <h3>Sistemas e redes</h3>
+            <ul><li>Linux (Fedora)</li><li>Windows</li><li>Docker</li><li>OSI e TCP/IP</li><li>Análise de logs</li></ul>
+          </div>
+          <div>
+            <h3>Programação e ferramentas</h3>
+            <ul><li>Python</li><li>Bash</li><li>C (básico)</li><li>Git e GitHub</li><li>GitHub Actions</li><li>Excel</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="contact">
+      <div class="wrap">
+        <p class="label">// contato</p>
+        <h2>Vamos conversar</h2>
+        <p class="lead">Estou disponível para estágio em TI e segurança, com início imediato.</p>
+        <ul class="contact-list">
+          <li><span class="k">e-mail</span><a href="mailto:thpaes.cybersec@gmail.com">thpaes.cybersec@gmail.com</a></li>
+          <li><span class="k">linkedin</span><a href="https://www.linkedin.com/in/thiago-paes-cybersec/">linkedin.com/in/thiago-paes-cybersec</a></li>
+          <li><span class="k">github</span><a href="https://github.com/thpaes-cybersec">github.com/thpaes-cybersec</a></li>
+          <li><span class="k">acid</span><a href="https://github.com/ACID-Org">github.com/ACID-Org</a></li>
+          <li><span class="k">local</span><span>Sorocaba, SP</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Thiago Paes</span>
+      <span>HTML e CSS, sem rastreadores | visual <span class="red">ACID</span></span>
+    </div>
+  </footer>
+</body>
+</html>
